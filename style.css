@@ -1,0 +1,358 @@
+/* Reset & Base */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body {background:#f9f9f9;color:#333;line-height:1.6;}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('background.jpg') center/cover no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+
+
+/* Hero section CTA buttons */
+.hero-content .cta-btn {
+  background: linear-gradient(135deg, #33ad3e, #2b6cb0);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  margin: 0 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.hero-content .cta-btn:hover {
+  background: linear-gradient(135deg, #2b6cb0, #2c5282);
+  transform: translateY(-2px);
+}
+
+
+
+.homepage .floating-socials {
+  position: absolute;
+  top: 15px;
+  left: 15px; /* far right */
+  display: flex;
+  gap: 10px; /* space between icons */
+  z-index: 9999; /* always on top */
+}
+
+.floating-socials .social-icon {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.2s;
+}
+
+.floating-socials .social-icon:hover {
+  transform: scale(1.2);
+}
+
+
+
+/* Sections */
+section h2{text-align:center;font-size:2rem;margin-bottom:20px;}
+
+/* Niche Grid */
+.niche-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: 0 auto 60px auto;
+}
+
+/* Niche Tiles */
+.niche {
+  position: relative;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding: 15px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  z-index: 0; /* base */
+}
+
+
+/* WHO WE SERVE Section Background */
+.niches {
+  padding: 60px 20px;
+  text-align: center;
+
+  /* Gradient background */
+  background: linear-gradient(135deg, #f2f4f7, #6fb1fc); 
+  border-radius: 12px; /* optional */
+  color: rgb(38, 38, 43); /* makes heading text readable */
+}
+
+
+.niche.see-more a {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+
+/* Style the link inside the See More tile */
+.niche.see-more a {
+  color: #fff; /* default white text */
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: color 0.3s ease; /* smooth color change */
+}
+
+/* Hover effect */
+.niche.see-more a:hover {
+  color: #0052D4; /* change to blue on hover */
+}
+
+
+/* Background image (clear, no blur) */
+.niche::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0; /* sits at the back */
+  transition: transform 0.5s ease;
+}
+
+.niche:hover::before {
+  transform: scale(1.1);
+}
+
+/* Dark overlay for readability */
+.niche::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1; /* overlay above image */
+}
+
+/* Force text above everything */
+.niche span {
+  position: relative;
+  z-index: 2;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+/* Individual Background Images */
+.niche.barbers::before { background-image: url('barber.png'); }
+.niche.pharmacy::before { background-image: url('pharmacy.png'); }
+.niche.food::before { background-image: url('food\ vendor.png'); }
+.niche.students::before { background-image: url('student\ services.png'); }
+.niche.church::before { background-image: url('churches.png'); }
+.niche.airbnb::before { background-image: url('airbnb.png'); }
+.niche.see-more::before { background-image: url('see\ more.png'); }
+
+/* Responsive */
+@media(max-width:768px){
+  .niche { height: 140px; font-size: 1rem; }
+}
+@media(max-width:480px){
+  .niche { height: 120px; font-size: 0.95rem; }
+}
+
+
+
+/* Why Section */
+.why{padding:60px 20px;background:#7f8997;}
+/* Features line */
+.why p {
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between; /* evenly space features */
+  max-width: 700px; /* optional to prevent stretching too far */
+  margin: 0 auto; /* center the row */
+}
+
+
+/* Contact Form */
+.contact-form{display:flex;flex-direction:column;gap:15px;max-width:500px;margin:20px auto;}
+.contact-form input,.contact-form textarea{padding:12px;border:1px solid #ccc;border-radius:6px;}
+.contact-form button{background:#0052D4;color:white;border:none;padding:12px;border-radius:6px;cursor:pointer;font-weight:bold;}
+.contact-form button:hover{background:#003a99;}
+/* Contact Page Background */
+body.contact-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  /* Fixed background */
+  background: url('contactus.jpg') no-repeat center center fixed;
+  background-size: cover;
+
+  font-family: Arial, sans-serif;
+}
+
+/* Main content takes up remaining space */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Contact Form (yours — kept the same, just added backdrop look) */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 20px auto;
+
+  background: rgba(255, 255, 255, 0.9); /* makes text readable */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.contact-form button {
+  background: #0052D4;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.contact-form button:hover {
+  background: #003a99;
+}
+
+
+
+/* Footer always at bottom */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: auto;
+}
+
+
+.floating-nav {
+  position: absolute;
+  top: 15px;
+  left: 0; /* flush to the very left */
+  display: flex;
+  gap: 1rem; /* space between buttons */
+  padding-left: 10px; /* tiny inner spacing from edge if needed */
+  z-index: 9999;
+  flex-wrap: wrap; /* prevents wrapping on smaller screens */
+}
+
+.float-btn {
+  background: #8fb4c7;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  white-space: nowrap; /* prevent buttons from breaking */
+}
+
+.float-btn:hover {
+  background: #636f97;
+  transform: translateY(-3px);
+}
+
+
+.floating-socials {
+  position: absolute;
+  top: 15px;
+  right: 15px; /* far right */
+  display: flex;
+  gap: 10px; /* space between icons */
+  z-index: 9999; /* always on top */
+}
+
+.floating-socials .social-icon {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.2s;
+}
+
+.floating-socials .social-icon:hover {
+  transform: scale(1.2);
+}
+
+
+/* Footer */
+footer{background:#111;color:white;text-align:center;padding:20px;}
+
+/* Buttons on thank you page */
+.cta-btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#ffbf00;color:#111;border-radius:6px;text-decoration:none;font-weight:bold;}
+.cta-btn:hover{background:#e6ac00;}
+
+
+
+
+
+/* Small screens (phones) */
+@media (max-width: 768px) {
+  /* Hero section adjustments */
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+  .hero-content .cta-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
